@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumo de API REST - JSONPlaceholder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Consumo de una API REST con JSONPlaceholder</h1>
+        <p class="subtitulo">Recurso: <code>https://jsonplaceholder.typicode.com/posts</code></p>
+    </header>
+
+    <main>
+
+        <!-- 1. Listar y 3. Filtrar por usuario -->
+        <section class="panel">
+            <h2>Listar publicaciones</h2>
+            <div class="fila">
+                <button id="btnListar" class="primario">Obtener todas</button>
+                <div class="campo-inline">
+                    <label for="inputUserId">Filtrar por userId</label>
+                    <input type="number" id="inputUserId" min="1" max="10" placeholder="ej. 3">
+                </div>
+                <button id="btnFiltrar">Filtrar</button>
+            </div>
+        </section>
+
+        <!-- 2. Consultar por ID -->
+        <section class="panel">
+            <h2>Consultar publicación por ID</h2>
+            <div class="fila">
+                <div class="campo-inline">
+                    <label for="inputConsultaId">ID de publicación</label>
+                    <input type="number" id="inputConsultaId" min="1" placeholder="ej. 1">
+                </div>
+                <button id="btnConsultar">Consultar</button>
+            </div>
+        </section>
+
+        <!-- 4. Crear -->
+        <section class="panel">
+            <h2>Crear publicación (POST)</h2>
+            <form id="formCrear" class="form-grid">
+                <div class="campo">
+                    <label for="crearUserId">userId</label>
+                    <input type="number" id="crearUserId" value="1" required>
+                </div>
+                <div class="campo">
+                    <label for="crearTitulo">title</label>
+                    <input type="text" id="crearTitulo" required>
+                </div>
+                <div class="campo full">
+                    <label for="crearBody">body</label>
+                    <textarea id="crearBody" rows="2" required></textarea>
+                </div>
+            </form>
+            <button id="btnCrear" class="primario">Crear publicación</button>
+        </section>
+
+        <!-- 5. Actualizar -->
+        <section class="panel">
+            <h2>Actualizar título (PATCH)</h2>
+            <div class="fila">
+                <div class="campo-inline">
+                    <label for="actualizarId">ID</label>
+                    <input type="number" id="actualizarId" min="1" placeholder="ej. 1">
+                </div>
+                <div class="campo-inline crecer">
+                    <label for="actualizarTitulo">Nuevo título</label>
+                    <input type="text" id="actualizarTitulo" placeholder="Nuevo título">
+                </div>
+                <button id="btnActualizar">Actualizar</button>
+            </div>
+        </section>
+
+        <!-- 6. Eliminar -->
+        <section class="panel">
+            <h2>Eliminar publicación (DELETE)</h2>
+            <div class="fila">
+                <div class="campo-inline">
+                    <label for="eliminarId">ID</label>
+                    <input type="number" id="eliminarId" min="1" placeholder="ej. 1">
+                </div>
+                <button id="btnEliminar" class="peligro">Eliminar</button>
+            </div>
+            <p class="nota">JSONPlaceholder simula la eliminación: el servidor no borra datos reales.</p>
+        </section>
+
+        <!-- Resultados -->
+        <section class="panel">
+            <h2>Resultados</h2>
+            <div id="contenedorPosts" class="lista-posts"></div>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
